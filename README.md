@@ -2,7 +2,11 @@
 
 [Open the lab](https://jabrailkhalil.github.io/adk-trace-lab/) · [Русская версия](https://jabrailkhalil.github.io/adk-trace-lab/?lang=ru) · [Jupyter notebook](https://github.com/jabrailkhalil/adk-trace-lab/blob/main/docs/Trace-Lab.ipynb) · [Offline ZIP](https://jabrailkhalil.github.io/adk-trace-lab/Trace-Lab.zip)
 
-**Would you score this conversation?** A hands-on lab by [Jabrail (Dzhabrail) Khalilov](https://github.com/jabrailkhalil).
+**Would you score this conversation?** A hands-on lab by [Dzhabrail Khalilov](https://github.com/jabrailkhalil).
+
+**[Try the 45-minute classroom pilot](https://jabrailkhalil.github.io/adk-trace-lab/classroom/)** · [Instructor notes](classroom/README.md) · [План занятия](classroom/teaching.md)
+
+The pilot starts with a train departure and ends with a refund. You write down what you can verify before seeing the final choices. In between, you compare three pairs of event logs. Everything runs in your browser. The exercises use fictional examples, and the pilot has no classroom outcome data yet.
 
 A price lookup times out. The second call succeeds. If I keep only the successful response, can I still tell why the agent called the same tool twice?
 
@@ -41,7 +45,7 @@ I captured the selected columns from the real `v_eval_turn` and `v_eval_session`
 ## Reproduction
 
 1. [Regenerate the reference](harness/README.md) on a disposable Linux runner. Compare it with `reference.json`. The pinned export's SHA-256 is `d11fbfb05a81457373d0e84b4683116dc837ce35847320636c7df11657c5a80c`.
-2. With Python 3.10+, run `python harness/verify.py reference.json`, `python build.py`, `python notebook.py` and `python package_lab.py`. The HTML, notebook and archive appear in `dist/`. You can serve the folder with `python -m http.server 8000 --bind 127.0.0.1 --directory dist`.
+2. With Python 3.10+, run `python harness/verify.py reference.json`, `python build.py`, `python notebook.py` and `python package_lab.py`. The HTML, classroom pilot, notebook and archive appear in `dist/`. You can serve the folder with `python -m http.server 8000 --bind 127.0.0.1 --directory dist`. In the ZIP, open `classroom/index.html` for the extended exercise.
 3. For optional browser QA, use Node 22+ and Chrome. Run `npm install --ignore-scripts --no-save playwright-core@1.56.1` and `node check.cjs`. The tests open the freshly built file offline.
 
 The [Go test](harness/lab_test.go) carries the [Apache 2.0 license](harness/Apache-2.0.txt). The Onest and JetBrains Mono fonts include their SIL Open Font License files in `assets/`.

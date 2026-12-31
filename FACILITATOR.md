@@ -1,5 +1,7 @@
 # Would you score this conversation?
 
+For a full lesson with a first-response rubric, see the [45-minute pilot](classroom/README.md). The original walkthrough below takes 12 minutes.
+
 Give each person the browser lab or one copy of the notebook. Ask for predictions before showing results. On the web, the URL selects the main exercise and language. It never carries anyone’s answers. In the offline file, use the three tabs.
 
 ## 0–3 min · Why did the tool run twice?

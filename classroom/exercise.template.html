@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Dzhabrail Khalilov">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Practice reading six synthetic agent logs from ADK Go and test your reasoning on a refund. Works offline, with no account or model.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Trace Lab · Where did the evidence go?</title>
+<style>
+:root{--ink:#172f3d;--a:#00685d;--line:#cad6d2;--note:#92411b;color:var(--ink);background:#f9f9f4;font:17px/1.5 'Segoe UI',sans-serif}
+*{box-sizing:border-box}body{max-width:1060px;margin:auto;padding:0 5% 45px}header{border-top:6px solid var(--a);display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between;padding:15px 0}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.08;text-wrap:balance}h1{margin:25px 0;font-size:clamp(36px,5vw,56px)}h2{font-size:1.85rem;margin:.6em 0}
+h3{margin:7px 0;font-size:1rem}p{max-width:76ch;margin:.65em 0 1em}
+small,header,.k{font-size:.87rem;color:#445958}.k,header strong{color:var(--a);font-weight:650;letter-spacing:.07em}nav{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);padding:1rem 0}
+button,textarea{font:inherit;color:inherit}button{background:white;border:1px solid var(--line);border-radius:6px;cursor:pointer;padding:.55em .83em;font-weight:550}nav button{font-size:.86rem}button:hover{border-color:var(--a)}button[aria-current],.go{background:var(--a);color:white}button:disabled{opacity:.7;cursor:default}*:focus-visible{outline:3px solid #b64f12;outline-offset:3px}
+main{margin-top:21px}.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+article,#reveal{background:white;border-radius:12px;padding:17px;border:1px solid var(--line)}.row{padding:8px 0;border-top:1px solid #e2e8e7;overflow-wrap:anywhere}code,.row{font: .83rem/1.55 Consolas,monospace}.row span{font-family:'Segoe UI',sans-serif;font-weight:600}.clip{color:var(--note)}.row em{font-style:normal;display:block;color:var(--a);font-weight:600}
+fieldset{border:0;padding:0;margin:1.2rem 0}legend,label{font-weight:600}fieldset label{display:flex;cursor:pointer;font-weight:400;gap:9px;margin:.25em 0;align-items:flex-start;padding:6px 0}input[type=radio]{accent-color:var(--a);min-width:18px;height:18px;margin:.25em 0 0}
+textarea{display:block;width:100%;padding:9px;border-radius:5px;min-height:80px;border:1px solid #879d9b;margin:.4em 0 1em}
+#reveal{background:#e4f2ec;margin-top:15px}#reveal p{margin:.5em 0}.bar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:15px}#error{color:var(--note)}footer{margin-top:32px;border-top:1px solid var(--line);padding-top:15px}a{color:var(--a)}
+@media(max-width:735px){.columns{grid-template-columns:1fr}article{padding:13px}header{font-size:.8rem}button{font-size:.95rem}nav button{flex:1 1 42%}h2{font-size:1.58rem}}
+</style></head>
+<body>
+<header><strong>TRACE LAB &nbsp; / &nbsp; ADK GO</strong><span><a href="https://github.com/jabrailkhalil">Dzhabrail Khalilov</a> · Classroom pilot</span></header>
+<h1>Where did the evidence go?</h1>
+<p>A trace is the conversation reconstructed from logged events. A turn covers one invocation in these examples. A session can span several turns. Predict which evidence survives, then inspect the rows.</p>
+<small>40 minutes of practice + 5 minutes of discussion. Your answers stay in this tab until reload. Write down anything you want to keep. Use fictional details only.</small>
+<nav aria-label="Lessons" id="tabs"></nav>
+<main id="stage"></main>
+<footer><small>Examples 1–3 replay six synthetic sessions from the <a href="https://github.com/jabrailkhalil/adk-trace-lab/tree/a69b6906353def98c57b3d14f05e928e111db2b1">pinned export</a> made with the ADK Go SQLite test adapter. The introductory and final tasks use imagined review decisions. The exercise sends no answers and calls no model. <a href="https://jabrailkhalil.github.io/adk-trace-lab/">Open the original 12-minute lab</a>.</small></footer>
+<script id="capture" type="application/json">@@CAPTURE@@</script>
+<script>
+const rows=JSON.parse(document.getElementById('capture').textContent);
+const lessons=[
+{tab:'Start',min:4,title:'A good answer?',info:'A ticket bot reports that a train leaves at 18:05. The conversation is marked ready for evaluation. You have the conversation, but no timetable.',
+ options:['The departure time is correct.','The trace passed an eligibility check. I still need the timetable.','The bot must have used a tool.'],key:1,
+ why:'Eligibility says that a trace can enter an evaluation. The timetable would let you check this particular departure. Readiness alone tells you neither the time nor the method the bot used.'},
+{tab:'1 · Calls',min:9,title:'Why did the shop ask twice?',pair:[0,1],info:'Both logs contain two price lookups and a final answer. Which log gives a reviewer direct evidence of a failed lookup before the next attempt?',
+ options:['Only A','Only B','Both, because the tool ran twice'],key:0,
+ why:'A contains a recorded timeout at e02. The trace keeps it as a function response with the user role. B has two calls but no recorded failure. It cannot establish whether the first lookup failed. Both sessions qualify for evaluation.',
+ check:'Find the exact function response. What would you need before calling the second attempt unnecessary?'},
+{tab:'2 · Approval',min:10,title:'Whose turn is it?',pair:[2,3],info:'Log A pauses for approval. Log B checks an order three times. Which deployment report is consistent with these events?',
+ options:['A contains two business tool calls and each turn qualifies separately.','B has a loop, so its session must be ineligible.','A has one counted tool call. Its two turns qualify only together. B has a loop flag.'],key:2,
+ why:'In A, e04 requests a human decision and e07 records the reply. The trace retains both. The tool count includes only check_order. Neither individual turn is ready, but the session is. B records three consecutive identical calls. Its loop flag and eligibility are both true.',
+ check:'Find the request and response on opposite sides of the invocation boundary. What would a turn-only review miss?'},
+{tab:'3 · Clipping',min:10,title:'Which warning matters?',pair:[4,5],info:'Each raw log has a shortened request history. Which session still qualifies for evaluation?',
+ options:['Both, because the last turn is ready.','Only B','Neither, because both logs contain a clipped event.'],key:1,
+ why:'The shortened history at e06 in both logs does not enter the reconstructed trace. The tool result at e02 does. Only A marks that result as clipped. The later clean turn remains eligible even though session A is ineligible.',
+ check:'Compare e02 and e06 in both panels. Which flag changes? Which event survives?'},
+{tab:'Transfer',min:7,title:'Can we verify the refund?',info:'A new report says both turns are ineligible and the full session is eligible. A human confirmed a refund request between turns. The final message says “Refunded”. The report includes no payment receipt. The support team needs to establish whether money moved.',
+ options:['Drop the conversation because both turns failed.','Mark the refund complete because a person approved it.','Inspect the whole conversation and look for a separate transaction record.'],key:2,
+ why:'The session is available for review. Confirmation records permission. A transaction record is needed to verify the outcome. This hypothetical question uses the stated eligibility flags. It does not claim ADK ran on a new log.',
+ check:'Write a counterexample in which confirmation and the final message stay the same but the payment fails.'}
+];
+const el=id=>document.getElementById(id);
+const state=lessons.map(()=>({chosen:null,note:'',checked:false,initial:'',locked:false}));
+function esc(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
+function inspect(idx,label,open){
+ const row=rows[idx];
+ const stats=open?'<p><strong>Session ready '+(row.session?'yes':'no')+'</strong><br>Turn readiness '+row.turns.map(v=>v?'yes':'no').join(' → ')+'<br>Calls '+row.calls+' · Errors '+row.errors+' · Loop '+(row.loop?'yes':'no')+'</p>':'';
+ return '<article><h3>Log '+label+'</h3>'+stats+row.events.map(e=>{
+ let fields=esc(JSON.stringify(e.data));
+ if(e.error)fields+=' · '+esc(e.error);
+ const mapped=open?'<em>'+(e.part?'In trace · '+esc(JSON.stringify(e.part)):'Absent from trace')+'</em>':'';
+ return '<div class="row"><span>'+esc(e.turn)+' / '+esc(e.id)+'</span> '+esc(e.kind)+(e.clipped?' <b class="clip">[clipped]</b>':'')+'<br>'+fields+mapped+'</div>'
+ }).join('')+'</article>'
+}
+function display(i,focus){
+ const task=lessons[i],s=state[i];
+ el('tabs').innerHTML=lessons.map((v,j)=>'<button data-i="'+j+'" '+(i===j?'aria-current="step"':'')+'>'+v.tab+(state[j].checked?' · done':'')+'</button>').join('');
+ el('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>display(+b.dataset.i,true));
+ const count=state.filter(x=>x.checked).length;
+ const intro='<div class="k">'+task.min+' MIN &nbsp; / &nbsp; '+count+' OF 5 REVIEWED</div><h2 id="heading" tabindex="-1">'+task.title+'</h2><p>'+task.info+'</p>';
+ if(task.tab==='Transfer'&&!s.locked){
+  el('stage').innerHTML=intro+'<label for="first">Before you see the choices, what would you review, what can you conclude and how would you check it?</label><textarea id="first" maxlength="640" autocomplete="off"></textarea><p><small>You can edit this until you show the choices. Your first answer then stays on this page for discussion.</small></p><button id="commit" class="go">Keep my answer and show choices</button><p id="error" role="alert"></p>';
+  el('first').value=s.initial;
+  el('first').oninput=e=>s.initial=e.target.value;
+  el('commit').onclick=()=>{
+   if(!s.initial.trim()){el('error').textContent='Write your first answer before viewing the choices.';el('first').focus();return}
+   s.locked=true;s.note=s.initial;display(i,false);el('stage').querySelector('input').focus()
+  };
+  if(focus)el('heading').focus();
+  return
+ }
+ el('stage').innerHTML=intro+
+ (s.locked?'<article><h3>Your answer before seeing the choices</h3><div class="row" id="initial"></div></article>':'')+
+ (task.pair?'<div class="columns">'+task.pair.map((idx,j)=>inspect(idx,j?'B':'A',s.checked)).join('')+'</div>':'')+
+ '<fieldset '+(s.checked?'disabled':'')+'><legend>Make a prediction</legend>'+task.options.map((a,k)=>'<label><input type="radio" name="guess" value="'+k+'" '+(s.chosen===k?'checked':'')+'>'+a+'</label>').join('')+'</fieldset>'+
+ '<label for="why">Which event or missing fact supports your choice?</label><textarea id="why" maxlength="640" '+(s.checked?'readonly':'')+'></textarea>'+
+ (s.checked?'<div id="reveal" tabindex="-1"><h3>'+(task.key===s.chosen?'Your choice matches.':'Check the evidence again.')+'</h3><p>'+task.why+'</p>'+(task.check?'<p><b>Explain.</b> '+task.check+'</p>':'')+'<small>Only the choice is checked automatically. Keep your first explanation for discussion.</small></div><div class="bar"><button id="again">Try again</button>'+(i<4?'<button class="go" id="next">Continue</button>':'<a href="#tabs">Review lessons</a>')+'</div>':'<button id="check" class="go">Check my prediction</button><p id="error" role="alert"></p>');
+ if(s.locked)el('initial').textContent=s.initial;
+ el('why').value=s.note;
+ el('why').oninput=e=>s.note=e.target.value;
+ el('stage').querySelectorAll('input').forEach(b=>b.onchange=()=>s.chosen=+b.value);
+ if(!s.checked)el('check').onclick=()=>{
+  if(s.chosen===null||!s.note.trim()){el('error').textContent='Choose one answer and give your reason first.';return}
+  s.checked=true;display(i,false);el('reveal').focus()
+ };
+ if(s.checked){
+  el('again').onclick=()=>{s.checked=false;s.chosen=null;display(i,true)};
+  if(i<4)el('next').onclick=()=>display(i+1,true)
+ }
+ if(focus)el('heading').focus()
+}
+display(0,false);
+</script></body></html>

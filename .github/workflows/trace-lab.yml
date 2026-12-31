@@ -62,6 +62,7 @@ jobs:
           python3 notebook.py
           python3 package_lab.py
           cmp dist/index.html docs/index.html
+          cmp dist/classroom/index.html docs/classroom/index.html
           cmp dist/Trace-Lab.ipynb docs/Trace-Lab.ipynb
           python3 - <<'PY'
           from zipfile import ZipFile

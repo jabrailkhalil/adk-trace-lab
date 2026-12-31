@@ -20,7 +20,7 @@ def code(body,fold=False):
                   "outputs":[],"source":body.strip().splitlines(True)})
 md("""
 # Would you score this conversation?
-**Trace Lab · ADK Go** · [Jabrail (Dzhabrail) Khalilov](https://github.com/jabrailkhalil)
+**Trace Lab · ADK Go** · [Dzhabrail Khalilov](https://github.com/jabrailkhalil)
 
 A shop assistant retries a price lookup, asks a person to confirm an order and receives a clipped result. Which conversations contain enough information for evaluation?
 
