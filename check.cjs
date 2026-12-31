@@ -8,7 +8,7 @@ const rows={retry:[1,0,0],no_error:[1,0,0],approval:[0,0,0],loop:[2,0,0],truncat
 const activate=(p,q)=>p.locator(q).first().click({timeout:3500})
 async function test(){
  fs.mkdirSync('check',{recursive:true})
- const browser=await chromium.launch({channel:'chrome',headless:true,args:['--disable-gpu']})
+ const browser=await chromium.launch({channel:'chrome',headless:true,chromiumSandbox:true,args:['--disable-gpu']})
  try{
  const p=await browser.newPage({offline:true,viewport:{width:1366,height:900},reducedMotion:'reduce'})
  const errors=[]
@@ -33,6 +33,16 @@ async function test(){
  for(const [width,lang] of [[1366,'ru'],[390,'en']]){
   await p.setViewportSize({width,height:width===1366?900:840})
   await p.goto(url+'?lang='+lang)
+  // Reopening a file starts at Retry, even if Truncation was visible on exit.
+  await css('input[name=q0]').first().check()
+  await click('[data-case="2"]')
+  for(const group of ['q0','q1']) await css('input[name='+group+']').nth(1).check()
+  assert.equal(await css('#answered').innerText(),'2 / 3')
+  await p.goto('about:blank')
+  await p.goBack()
+  assert.equal(await css('[aria-current=page]').getAttribute('data-case'),'0')
+  assert.equal(await css('#answered').innerText(),'0 / 3')
+  assert.equal(await css('#form input:checked').count(),0)
   await p.evaluate(()=>document.fonts.ready)
   await fit()
   assert.equal(await css('html').getAttribute('lang'),lang)
@@ -44,7 +54,7 @@ async function test(){
   await click('#about')
   await fit()
   assert.equal(await css('#popup a[href="https://github.com/jabrailkhalil"]').textContent(),byline)
-  const cite=css('#popup a[href="https://github.com/jabrailkhalil/adk-trace-lab/blob/v0.1.1/CITATION.cff"]')
+  const cite=css('#popup a[href="https://github.com/jabrailkhalil/adk-trace-lab/blob/v0.1.2/CITATION.cff"]')
   assert.equal(await cite.textContent(),lang==='ru'?'Как сослаться на практикум':'Cite this workshop')
   assert.deepEqual(await saved('dataset'),ref)
   await close()

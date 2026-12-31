@@ -2,12 +2,12 @@ const { chromium }=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
 const path=require('node:path'),assert=require('node:assert/strict');
 const html=require('node:url').pathToFileURL(path.join(__dirname,'../dist/classroom/index.html')).href;
 (async()=>{
- const browser=await chromium.launch({headless:true,args:['--disable-background-networking']});
+ const browser=await chromium.launch({headless:true,chromiumSandbox:true,args:['--disable-background-networking']});
  const errors=[],net=[];
  const answers=[1,0,2,1,2];
  const counts=[0,13,19,18,0];
  const expectedTraces=[0,11,14,12,0];
- const stats={widths:[],checks:0,negatives:0,unprompted:0};
+ const stats={widths:[],checks:0,negatives:0,unprompted:0,history:0};
  const freeText='<strong>Transaction</strong> is missing. '+ 'a'.repeat(320);
  try{
   for(const w of [320,390,768,1280]){
@@ -80,6 +80,21 @@ const html=require('node:url').pathToFileURL(path.join(__dirname,'../dist/classr
    await q('#tabs button').nth(4).click();
    assert.equal(await q('#first').inputValue(),'');
    assert.equal(await q('input').count(),0);
+   // A fresh document must not restore the refund answer on the train question.
+   await pg.keyboard.press('Tab');
+   await pg.keyboard.type('Check the payment receipt.');
+   await pg.keyboard.press('Tab');
+   await pg.keyboard.press('Enter');
+   await pg.keyboard.press('ArrowDown');
+   assert.equal(await q('input:checked').inputValue(),'1');
+   await pg.goto('about:blank');
+   await pg.goBack();
+   assert.equal(await q('#heading').innerText(),'A good answer?');
+   assert.equal(await q('#why').inputValue(),'');
+   assert.equal(await q('input:checked').count(),0);
+   await q('#check').click();
+   assert.match(await q('#error').innerText(),/Choose one/);
+   stats.history++;
    stats.widths.push(w);
    await ctx.close();
   }

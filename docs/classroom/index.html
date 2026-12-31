@@ -84,8 +84,8 @@ function display(i,focus){
  el('stage').innerHTML=intro+
  (s.locked?'<article><h3>Your answer before seeing the choices</h3><div class="row" id="initial"></div></article>':'')+
  (task.pair?'<div class="columns">'+task.pair.map((idx,j)=>inspect(idx,j?'B':'A',s.checked)).join('')+'</div>':'')+
- '<fieldset '+(s.checked?'disabled':'')+'><legend>Make a prediction</legend>'+task.options.map((a,k)=>'<label><input type="radio" name="guess" value="'+k+'" '+(s.chosen===k?'checked':'')+'>'+a+'</label>').join('')+'</fieldset>'+
- '<label for="why">Which event or missing fact supports your choice?</label><textarea id="why" maxlength="640" '+(s.checked?'readonly':'')+'></textarea>'+
+ '<fieldset '+(s.checked?'disabled':'')+'><legend>Make a prediction</legend>'+task.options.map((a,k)=>'<label><input type="radio" name="guess" autocomplete="off" value="'+k+'" '+(s.chosen===k?'checked':'')+'>'+a+'</label>').join('')+'</fieldset>'+
+ '<label for="why">Which event or missing fact supports your choice?</label><textarea id="why" maxlength="640" autocomplete="off" '+(s.checked?'readonly':'')+'></textarea>'+
  (s.checked?'<div id="reveal" tabindex="-1"><h3>'+(task.key===s.chosen?'Your choice matches.':'Check the evidence again.')+'</h3><p>'+task.why+'</p>'+(task.check?'<p><b>Explain.</b> '+task.check+'</p>':'')+'<small>Only the choice is checked automatically. Keep your first explanation for discussion.</small></div><div class="bar"><button id="again">Try again</button>'+(i<4?'<button class="go" id="next">Continue</button>':'<a href="#tabs">Review lessons</a>')+'</div>':'<button id="check" class="go">Check my prediction</button><p id="error" role="alert"></p>');
  if(s.locked)el('initial').textContent=s.initial;
  el('why').value=s.note;

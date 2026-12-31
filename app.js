@@ -79,7 +79,7 @@ function timeline(){
 }
 function queries(){return quiz().map(([prompt,values,,field],j)=>'<fieldset><legend>'+prompt+'</legend><div class="choices '+(values.length===4?'four':'')+'">'+values.map((v,k)=>'<label><input type="radio" name="q'+j+'" data-q="'+j+'" value="'+k+'" '+(answers[id]?.[j]===v?'checked':'')+'><span>'+answer(v)+'</span></label>').join('')+'</div></fieldset>').join('')}
 function predict(){
- return '<section class="panel prediction"><div class="panelhead"><h2>'+icon('target',21)+t('Ваш прогноз','Your prediction')+'</h2><span class="num" aria-live="polite" id="answered"></span></div><form id="form">'+queries()+'<div class="submitwrap"><button class="primary" id="grade" type="submit">'+t('Проверить прогноз','Check prediction')+icon('next',20)+'</button><div class="formnote" role="status" id="hint"></div></div></form></section>'
+ return '<section class="panel prediction"><div class="panelhead"><h2>'+icon('target',21)+t('Ваш прогноз','Your prediction')+'</h2><span class="num" aria-live="polite" id="answered"></span></div><form id="form" autocomplete="off">'+queries()+'<div class="submitwrap"><button class="primary" id="grade" type="submit">'+t('Проверить прогноз','Check prediction')+icon('next',20)+'</button><div class="formnote" role="status" id="hint"></div></div></form></section>'
 }
 function updateCount(){
  const left=quiz().filter((q,j)=>answers[id]?.[j]===undefined).length
@@ -162,7 +162,7 @@ function about(){
  (location.protocol.startsWith('http')?'<div class="downloads"><a class="outline" download href="./Trace-Lab.ipynb">'+icon('download')+' Jupyter · EN</a><a class="outline" download href="./Trace-Lab.zip">'+icon('download')+t('Весь практикум · ZIP','Workshop · ZIP')+'</a></div>':'')+'<button class="outline" data-action="dataset">'+icon('download')+t('Журналы и результаты · JSON','Events and outputs · JSON')+'</button><h3>ADK Go · '+revision.slice(0,8)+'</h3><div class="sources">'+
  link('https://github.com/jabrailkhalil/adk-trace-lab',t('Код практикума','Lab source'))+link(ref+'views.go','views.go')+link(ref+'views_test.go#L6052','views_test.go')+link(ci,t('Проверка SQL','SQL test run'))+link(src+'issues/2385#issuecomment-8240395069',t('Комментарий Haiyuan','Haiyuan’s notes'))+
  pr.map((p,i)=>link(src+'pull/'+p,'#'+p+' · '+labels()[i])).join('')+'</div><p>'+t('Независимая работа','Independent workshop')+' · '+link('https://github.com/jabrailkhalil','Jabrail (Dzhabrail) Khalilov')+'</p><p>'+
- link('https://github.com/jabrailkhalil/adk-trace-lab/blob/v0.1.1/CITATION.cff',t('Как сослаться на практикум','Cite this workshop'))+'</p></div>')
+ link('https://github.com/jabrailkhalil/adk-trace-lab/blob/v0.1.2/CITATION.cff',t('Как сослаться на практикум','Cite this workshop'))+'</p></div>')
 }
 function rule(){
  const snippets=[
