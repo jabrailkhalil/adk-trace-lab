@@ -20,7 +20,7 @@ def code(body,fold=False):
                   "outputs":[],"source":body.strip().splitlines(True)})
 md("""
 # Would you score this conversation?
-**Trace Lab · ADK Go** · [Dzhabrail Khalilov](https://github.com/jabrailkhalil)
+**Trace Lab · ADK Go** · [Jabrail (Dzhabrail) Khalilov](https://github.com/jabrailkhalil)
 
 A shop assistant retries a price lookup, asks a person to confirm an order and receives a clipped result. Which conversations contain enough information for evaluation?
 
@@ -159,7 +159,15 @@ assert answers.getvalue().count('Match ')==9
 with contextlib.redirect_stdout(io.StringIO()) as bad:
     env['check']('approval',tool_call_count=2,turns=[True,True],eval_ready=False)
 assert bad.getvalue().count('Revisit ')==3
-book=dict(nbformat=4,nbformat_minor=5,metadata=dict(kernelspec=dict(name='python3',display_name='Python 3',language='python'),language_info=dict(name='python')),cells=cells)
+book = dict(
+    nbformat=4, nbformat_minor=5,
+    metadata=dict(
+        authors=[dict(name='Jabrail (Dzhabrail) Khalilov')],
+        kernelspec=dict(name='python3',display_name='Python 3',language='python'),
+        language_info=dict(name='python'),
+    ),
+    cells=cells,
+)
 (root/'dist').mkdir(exist_ok=True)
 (root/'dist'/'Trace-Lab.ipynb').write_bytes((json.dumps(book,ensure_ascii=False,indent=1)+'\n').encode('utf8'))
 print(n,"Python cells ran, 9 correct predictions and 3 negative controls passed.")

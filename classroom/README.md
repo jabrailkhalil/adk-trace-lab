@@ -1,6 +1,6 @@
 # Where did the evidence go?
 
-[Classroom exercise](https://jabrailkhalil.github.io/adk-trace-lab/classroom/) · [12-minute lab](https://jabrailkhalil.github.io/adk-trace-lab/) · [Русская методичка](teaching.md) · [Dzhabrail Khalilov](https://github.com/jabrailkhalil)
+[Classroom exercise](https://jabrailkhalil.github.io/adk-trace-lab/classroom/) · [12-minute lab](https://jabrailkhalil.github.io/adk-trace-lab/) · [Русская методичка](teaching.md) · [Jabrail (Dzhabrail) Khalilov](https://github.com/jabrailkhalil)
 
 Give each learner a browser or an offline copy of `classroom/index.html` and a sheet of paper. The five activities take 40 minutes. Reserve five minutes to compare explanations. Learners should be comfortable reading a small JSON object. They need no account, model, Python installation or knowledge of ADK.
 

@@ -16,6 +16,9 @@ const html=require('node:url').pathToFileURL(path.join(__dirname,'../dist/classr
    const pg=await ctx.newPage();pg.on('pageerror',e=>errors.push(String(e)));pg.setDefaultTimeout(3000);
    await pg.goto(html);
    const q=s=>pg.locator(s);
+   const byline='Jabrail (Dzhabrail) Khalilov';
+   assert.equal(await q('meta[name=author]').getAttribute('content'),byline);
+   assert.equal(await q('header a[href="https://github.com/jabrailkhalil"]').textContent(),byline);
    async function fits(){
     const result=await pg.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);
     assert.deepEqual(result,[w,w]);

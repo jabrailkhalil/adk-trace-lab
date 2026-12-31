@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use Trace Lab, please cite the version you used."
+type: software
+title: "Trace Lab for ADK Go"
+authors:
+  - family-names: "Khalilov"
+    given-names: "Jabrail (Dzhabrail)"
+    alias: "jabrailkhalil"
+    website: "https://github.com/jabrailkhalil"
+version: "0.1.1"
+date-released: "2026-12-31"
+repository-code: "https://github.com/jabrailkhalil/adk-trace-lab"
+url: "https://github.com/jabrailkhalil/adk-trace-lab/releases/tag/v0.1.1"

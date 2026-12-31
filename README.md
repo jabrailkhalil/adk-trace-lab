@@ -2,7 +2,9 @@
 
 [Open the lab](https://jabrailkhalil.github.io/adk-trace-lab/) · [Русская версия](https://jabrailkhalil.github.io/adk-trace-lab/?lang=ru) · [Jupyter notebook](https://github.com/jabrailkhalil/adk-trace-lab/blob/main/docs/Trace-Lab.ipynb) · [Offline ZIP](https://jabrailkhalil.github.io/adk-trace-lab/Trace-Lab.zip)
 
-**Would you score this conversation?** A hands-on lab by [Dzhabrail Khalilov](https://github.com/jabrailkhalil).
+**Would you score this conversation?** A hands-on lab by [Jabrail (Dzhabrail) Khalilov](https://github.com/jabrailkhalil).
+
+For a course handout or bibliography, cite the [version you used](https://github.com/jabrailkhalil/adk-trace-lab/releases). The offline ZIP includes [CITATION.cff](CITATION.cff).
 
 **[Try the 45-minute classroom pilot](https://jabrailkhalil.github.io/adk-trace-lab/classroom/)** · [Instructor notes](classroom/README.md) · [План занятия](classroom/teaching.md)
 

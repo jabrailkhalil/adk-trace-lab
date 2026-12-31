@@ -8,7 +8,7 @@ import sys
 root = Path(__file__).resolve().parent
 dist = root/'dist'
 files = [
-    'README.md', 'FACILITATOR.md', 'reference.json', 'app.js', 'art.js', 'style.css','index.template.html',
+    'README.md', 'CITATION.cff', 'FACILITATOR.md', 'reference.json', 'app.js', 'art.js', 'style.css','index.template.html',
     'build.py', 'check.cjs','notebook.py','package_lab.py',
     'harness/lab_fixtures.json','harness/lab_test.go','harness/verify.py','harness/README.md','harness/Apache-2.0.txt',
     '.github/workflows/trace-lab.yml',

@@ -1,6 +1,8 @@
 # Где пропало доказательство?
 
-**План пилота на 45 минут.** [Открыть автономное упражнение](https://jabrailkhalil.github.io/adk-trace-lab/classroom/) · [Основной практикум на русском](https://jabrailkhalil.github.io/adk-trace-lab/?lang=ru) · [Ноутбук Python](https://github.com/jabrailkhalil/adk-trace-lab/blob/a69b6906353def98c57b3d14f05e928e111db2b1/docs/Trace-Lab.ipynb)
+**План пилота на 45 минут.** [Открыть автономное упражнение](https://jabrailkhalil.github.io/adk-trace-lab/classroom/) · [Основной практикум на русском](https://jabrailkhalil.github.io/adk-trace-lab/?lang=ru) · [Ноутбук Python](https://github.com/jabrailkhalil/adk-trace-lab/blob/v0.1.1/docs/Trace-Lab.ipynb)
+
+[Jabrail (Dzhabrail) Khalilov](https://github.com/jabrailkhalil) · [Как сослаться на практикум](https://github.com/jabrailkhalil/adk-trace-lab/blob/v0.1.1/CITATION.cff)
 
 ## До занятия
 
