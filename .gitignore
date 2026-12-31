@@ -1,0 +1,7 @@
+node_modules/
+harness/.inputs/
+__pycache__/
+.qa/
+check/
+dist/
+*.log
